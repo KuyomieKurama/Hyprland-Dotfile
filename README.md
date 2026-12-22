@@ -31,6 +31,11 @@ figures reset          # zurück zu figures.toml
 
 Alle Farben stehen in `hypr/.config/hypr/palette.toml`. Nach einer Änderung `theme/build.py` ausführen. Das Skript schreibt die Farbdateien für Hyprland, hyprlock, waybar, swaync, kitty, rofi, Dolphin, Konsole und SDDM.
 
+## Leiste
+
+- Klick auf das Datum öffnet den Kalender, Escape oder ein Klick daneben schließt ihn.
+- Die Symbole links zeigen die offenen Programme des Monitors. Klick holt das Fenster nach vorn, Mittelklick schließt es.
+
 ## Tasten
 
 | Kürzel | Aktion |

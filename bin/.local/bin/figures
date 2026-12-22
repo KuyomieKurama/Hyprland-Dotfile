@@ -161,12 +161,12 @@ def main(args: list[str]) -> None:
             STATE.unlink(missing_ok=True)
             show(config, {})
         case ["cycle", *rest] if len(rest) <= 1:
-            name = rest[0] if rest else focused_monitor()
+            name = "".join(rest) or focused_monitor()
             counts[name] = current_count(config, counts, name) % 3 + 1
             save_counts(counts)
             show(config, counts, name)
         case ["count", ("1" | "2" | "3") as number, *rest] if len(rest) <= 1:
-            name = rest[0] if rest else focused_monitor()
+            name = "".join(rest) or focused_monitor()
             counts[name] = int(number)
             save_counts(counts)
             show(config, counts, name)

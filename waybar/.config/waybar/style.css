@@ -43,6 +43,22 @@ window#waybar.mai { border-color: @mai-deep; }
 .asuna #workspaces button.visible { color: @text; background: @asuna-accent; }
 .mai #workspaces button.visible { color: @text; background: @mai-deep; }
 
+#taskbar { margin-left: 6px; }
+#taskbar button {
+  margin: 4px 1px 0;
+  padding: 0 7px;
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  border-radius: 8px 8px 0 0;
+}
+#taskbar button:hover { background: @surface1; }
+#taskbar button.active { background: @surface1; }
+.asuna #taskbar button.active { border-bottom-color: @asuna-light; }
+.mai #taskbar button.active { border-bottom-color: @mai-accent; }
+
+#clock { padding: 0 12px; border-radius: 8px; }
+#clock:hover { background: @surface1; }
+
 #window { padding: 0 12px; color: @subtext1; }
 #clock { font-weight: 600; font-feature-settings: "tnum"; }
 

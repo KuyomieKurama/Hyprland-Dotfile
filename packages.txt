@@ -2,6 +2,7 @@ awww
 blueman
 cliphist
 grim
+gtk4-layer-shell
 hypridle
 hyprland
 hyprlock
@@ -14,6 +15,7 @@ noto-fonts-cjk
 papirus-icon-theme
 pavucontrol
 playerctl
+python-gobject
 python-pillow
 rofi
 slurp

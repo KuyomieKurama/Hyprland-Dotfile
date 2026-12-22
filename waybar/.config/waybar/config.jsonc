@@ -16,6 +16,7 @@
     "modules-left": [
       "custom/launcher",
       "hyprland/workspaces",
+      "wlr/taskbar",
       "hyprland/window"
     ],
     "modules-center": [
@@ -28,21 +29,15 @@
     },
     "hyprland/window": {
       "format": "{title}",
-      "max-length": 48,
+      "max-length": 40,
       "separate-outputs": true,
       "rewrite": {}
     },
     "clock": {
       "locale": "de_DE.UTF-8",
       "format": "{:L%a %d. %b  %H:%M}",
-      "tooltip-format": "<tt>{calendar}</tt>",
-      "calendar": {
-        "mode": "month",
-        "weeks-pos": "left",
-        "format": {
-          "today": "<b><u>{}</u></b>"
-        }
-      }
+      "tooltip-format": "Kalender öffnen",
+      "on-click": "~/.local/bin/calendar-popup \"$WAYBAR_OUTPUT_NAME\""
     },
     "wireplumber": {
       "format": "{icon} {volume}%",
@@ -129,6 +124,19 @@
       "format": "󰒓",
       "tooltip-format": "Einstellungen",
       "on-click": "systemsettings"
+    },
+    "wlr/taskbar": {
+      "format": "{icon}",
+      "icon-size": 20,
+      "icon-theme": [
+        "Papirus-Dark",
+        "breeze-dark",
+        "hicolor"
+      ],
+      "tooltip-format": "{name}\n{title}",
+      "markup": false,
+      "on-click": "activate",
+      "on-click-middle": "close"
     }
   },
   {
@@ -146,6 +154,7 @@
     "modules-left": [
       "custom/launcher",
       "hyprland/workspaces",
+      "wlr/taskbar",
       "hyprland/window"
     ],
     "modules-center": [
@@ -158,21 +167,15 @@
     },
     "hyprland/window": {
       "format": "{title}",
-      "max-length": 48,
+      "max-length": 40,
       "separate-outputs": true,
       "rewrite": {}
     },
     "clock": {
       "locale": "de_DE.UTF-8",
       "format": "{:L%a %d. %b  %H:%M}",
-      "tooltip-format": "<tt>{calendar}</tt>",
-      "calendar": {
-        "mode": "month",
-        "weeks-pos": "left",
-        "format": {
-          "today": "<b><u>{}</u></b>"
-        }
-      }
+      "tooltip-format": "Kalender öffnen",
+      "on-click": "~/.local/bin/calendar-popup \"$WAYBAR_OUTPUT_NAME\""
     },
     "wireplumber": {
       "format": "{icon} {volume}%",
@@ -256,6 +259,19 @@
       "format": "󰒓",
       "tooltip-format": "Einstellungen",
       "on-click": "systemsettings"
+    },
+    "wlr/taskbar": {
+      "format": "{icon}",
+      "icon-size": 20,
+      "icon-theme": [
+        "Papirus-Dark",
+        "breeze-dark",
+        "hicolor"
+      ],
+      "tooltip-format": "{name}\n{title}",
+      "markup": false,
+      "on-click": "activate",
+      "on-click-middle": "close"
     }
   }
 ]

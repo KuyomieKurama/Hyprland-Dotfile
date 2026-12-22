@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Show a calendar below the bar. Run it again, press Escape or click beside it to close.
+
+Usage: calendar-popup [MONITOR]
+"""
+
+import json
+import os
+import subprocess
+import sys
+import tomllib
+from ctypes import CDLL
+from pathlib import Path
+
+# Must be loaded before GTK, see the gtk4-layer-shell documentation.
+CDLL("libgtk4-layer-shell.so")
+
+import gi  # noqa: E402
+
+gi.require_version("Gdk", "4.0")
+gi.require_version("Gtk", "4.0")
+gi.require_version("Gtk4LayerShell", "1.0")
+from gi.repository import Gdk, GLib, Gtk, Gtk4LayerShell as Shell  # noqa: E402
+
+HYPR = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "hypr"
+
+CSS = """
+window {{ background: transparent; }}
+.panel {{
+  background: {base[base]}; color: {base[text]};
+  border: 2px solid {group[deep]}; border-radius: 12px; padding: 14px;
+  font-family: "FiraCode Nerd Font"; font-size: 15px;
+}}
+.date {{ color: {group[light]}; font-size: 18px; font-weight: 600; }}
+.panel button {{ background: {base[surface1]}; color: {base[text]}; border: none; box-shadow: none; }}
+.panel button:hover {{ background: {base[surface2]}; }}
+calendar {{ background: transparent; color: {base[text]}; border: none; }}
+calendar > header {{ border: none; }}
+calendar > grid > label {{ min-width: 34px; min-height: 30px; border-radius: 8px; }}
+calendar > grid > label.day-name, calendar > grid > label.week-number {{ color: {base[subtext0]}; }}
+calendar > grid > label.other-month {{ color: {base[overlay0]}; }}
+calendar > grid > label.today {{ box-shadow: inset 0 0 0 2px {group[light]}; }}
+calendar > grid > label.day-number:selected {{ background: {group[deep]}; color: {base[text]}; }}
+"""
+
+
+def focused_monitor() -> str | None:
+    try:
+        output = subprocess.run(["hyprctl", "-j", "monitors"], capture_output=True, text=True, check=True)
+        return next((m["name"] for m in json.loads(output.stdout) if m["focused"]), None)
+    except (OSError, subprocess.CalledProcessError, json.JSONDecodeError):
+        return None
+
+
+def find_monitor(name: str | None) -> Gdk.Monitor | None:
+    monitors = Gdk.Display.get_default().get_monitors()
+    return next((m for m in monitors if m.get_connector() == name), None)
+
+
+def load_css(monitor_name: str | None) -> Gtk.CssProvider:
+    palette = tomllib.loads((HYPR / "palette.toml").read_text())
+    figures = tomllib.loads((HYPR / "figures.toml").read_text())
+    entry = figures.get("monitors", {}).get(monitor_name, figures["default"])
+    group = palette.get(entry["character"], palette["asuna"])
+    provider = Gtk.CssProvider()
+    provider.load_from_string(CSS.format(base=palette["base"], group=group))
+    return provider
+
+
+def build(app: Gtk.Application, monitor_name: str | None) -> None:
+    Gtk.StyleContext.add_provider_for_display(
+        Gdk.Display.get_default(), load_css(monitor_name), Gtk.STYLE_PROVIDER_PRIORITY_USER
+    )
+    window = Gtk.ApplicationWindow(application=app)
+    Shell.init_for_window(window)
+    Shell.set_namespace(window, "calendar-popup")
+    Shell.set_layer(window, Shell.Layer.OVERLAY)
+    # Transparent and as large as the monitor, so clicks beside the panel land here.
+    for edge in (Shell.Edge.TOP, Shell.Edge.BOTTOM, Shell.Edge.LEFT, Shell.Edge.RIGHT):
+        Shell.set_anchor(window, edge, True)
+    Shell.set_keyboard_mode(window, Shell.KeyboardMode.EXCLUSIVE)
+    if monitor := find_monitor(monitor_name):
+        Shell.set_monitor(window, monitor)
+
+    calendar = Gtk.Calendar(show_week_numbers=True)
+    heading = Gtk.Label(xalign=0, hexpand=True, css_classes=["date"])
+
+    def update_heading(*_args) -> None:
+        heading.set_label(calendar.get_date().format("%A, %-d. %B %Y"))
+
+    def go_today(*_args) -> None:
+        calendar.select_day(GLib.DateTime.new_now_local())
+        update_heading()
+
+    for signal in ("day-selected", "next-month", "prev-month", "next-year", "prev-year"):
+        calendar.connect(signal, update_heading)
+    today = Gtk.Button(label="Heute")
+    today.connect("clicked", go_today)
+    update_heading()
+
+    top = Gtk.Box(spacing=12)
+    top.append(heading)
+    top.append(today)
+    panel = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, css_classes=["panel"],
+                    halign=Gtk.Align.CENTER, valign=Gtk.Align.START, margin_top=6)
+    panel.append(top)
+    panel.append(calendar)
+    window.set_child(panel)
+
+    keys = Gtk.EventControllerKey()
+    keys.connect("key-pressed", lambda _c, key, *_a: key == Gdk.KEY_Escape and (app.quit() or True))
+    window.add_controller(keys)
+
+    def on_click(_gesture, _count: int, x: float, y: float) -> None:
+        hit = window.pick(x, y, Gtk.PickFlags.DEFAULT)
+        if hit is None or not (hit == panel or hit.is_ancestor(panel)):
+            app.quit()
+
+    clicks = Gtk.GestureClick()
+    clicks.connect("pressed", on_click)
+    window.add_controller(clicks)
+    window.present()
+
+
+def main() -> None:
+    monitor_name = "".join(sys.argv[1:2]) or focused_monitor()
+    app = Gtk.Application(application_id="dotfile.CalendarPopup")
+    # The first run opens the popup; a second run reaches the same process.
+    app.connect("activate", lambda a: a.quit() if a.get_windows() else build(a, monitor_name))
+    app.run(None)
+
+
+if __name__ == "__main__":
+    main()
