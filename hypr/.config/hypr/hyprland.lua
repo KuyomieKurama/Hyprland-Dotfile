@@ -124,6 +124,12 @@ hl.window_rule({
     center = true,
 })
 
+hl.window_rule({
+    name = "translucent-dolphin",
+    match = { class = "^org.kde.dolphin$" },
+    opacity = "0.95 override 0.92 override",
+})
+
 ---- Key bindings ----
 
 local function run(keys, command, description)

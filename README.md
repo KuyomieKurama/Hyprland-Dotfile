@@ -13,7 +13,7 @@ cd ~/dotfile
 
 Danach im Login-Bildschirm „Hyprland (uwsm-managed)“ wählen. Vorhandene Configs landen in `~/.local/state/hyprland-dotfile/`.
 
-Rückgängig: `stow -D --no-folding -t ~ bin hypr kitty rofi swaync waybar`, dann die Sicherung zurückkopieren.
+Rückgängig: `stow -D --no-folding -t ~ bin hypr kde kitty rofi swaync waybar`, dann die Sicherung zurückkopieren.
 
 ## Bilder
 
@@ -29,7 +29,7 @@ figures reset          # zurück zu figures.toml
 
 ## Farben
 
-Alle Farben stehen in `hypr/.config/hypr/palette.toml`. Nach einer Änderung `theme/build.py` ausführen. Das Skript schreibt die Farbdateien für Hyprland, hyprlock, waybar, swaync, kitty, rofi und SDDM.
+Alle Farben stehen in `hypr/.config/hypr/palette.toml`. Nach einer Änderung `theme/build.py` ausführen. Das Skript schreibt die Farbdateien für Hyprland, hyprlock, waybar, swaync, kitty, rofi, Dolphin und SDDM.
 
 ## Tasten
 
