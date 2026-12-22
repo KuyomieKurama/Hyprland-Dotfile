@@ -8,7 +8,7 @@ Hyprland-Konfiguration mit Asuna Yuuki (Sword Art Online) auf dem linken und Sak
 git clone git@github.com:KuyomieKurama/Hyprland-Dotfile.git ~/dotfile
 cd ~/dotfile
 ./install.sh --packages   # ohne --packages, wenn die Pakete schon da sind
-./sddm/install.sh         # optional: Login-Bildschirm, braucht das Theme Sequoia
+./sddm/install.sh         # optional: Asuna-Hintergrund im Login (Breeze-Theme von Plasma)
 ```
 
 Danach im Login-Bildschirm „Hyprland (uwsm-managed)“ wählen. Vorhandene Configs landen in `~/.local/state/hyprland-dotfile/`.
