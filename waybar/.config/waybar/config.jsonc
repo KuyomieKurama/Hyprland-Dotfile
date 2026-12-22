@@ -62,7 +62,9 @@
       "format-ethernet": "󰈀 LAN",
       "format-disconnected": "󰖪 offline",
       "tooltip-format": "{ifname}: {ipaddr}\n↓ {bandwidthDownBytes}  ↑ {bandwidthUpBytes}",
-      "interval": 5
+      "interval": 5,
+      "on-click": "kcmshell6 kcm_networkmanagement",
+      "on-click-right": "systemsettings"
     },
     "cpu": {
       "format": "󰍛 {usage}%",
@@ -120,8 +122,14 @@
       "wireplumber",
       "tray",
       "custom/notification",
+      "custom/settings",
       "custom/power"
-    ]
+    ],
+    "custom/settings": {
+      "format": "󰒓",
+      "tooltip-format": "Einstellungen",
+      "on-click": "systemsettings"
+    }
   },
   {
     "name": "mai",
@@ -184,7 +192,9 @@
       "format-ethernet": "󰈀 LAN",
       "format-disconnected": "󰖪 offline",
       "tooltip-format": "{ifname}: {ipaddr}\n↓ {bandwidthDownBytes}  ↑ {bandwidthUpBytes}",
-      "interval": 5
+      "interval": 5,
+      "on-click": "kcmshell6 kcm_networkmanagement",
+      "on-click-right": "systemsettings"
     },
     "cpu": {
       "format": "󰍛 {usage}%",
@@ -236,9 +246,16 @@
     },
     "modules-right": [
       "custom/figures",
+      "network",
       "wireplumber",
       "custom/notification",
+      "custom/settings",
       "custom/power"
-    ]
+    ],
+    "custom/settings": {
+      "format": "󰒓",
+      "tooltip-format": "Einstellungen",
+      "on-click": "systemsettings"
+    }
   }
 ]

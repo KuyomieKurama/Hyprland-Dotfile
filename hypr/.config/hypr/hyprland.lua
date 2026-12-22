@@ -119,7 +119,7 @@ hl.window_rule({
 })
 hl.window_rule({
     name = "float-dialogs",
-    match = { class = "^(org.pulseaudio.pavucontrol|pavucontrol|nm-connection-editor|blueman-manager|org.kde.kcalc)$" },
+    match = { class = "^(org.pulseaudio.pavucontrol|pavucontrol|nm-connection-editor|blueman-manager|org.kde.kcalc|kcm_networkmanagement|org.kde.kcmshell6|kcmshell6)$" },
     float = true,
     center = true,
 })
@@ -136,6 +136,7 @@ run("SUPER + E", fileManager, "Dateimanager")
 run("SUPER + SPACE", rofi .. "launcher.sh", "App-Starter")
 run("SUPER + CTRL + RETURN", rofi .. "launcher.sh", "App-Starter")
 run("SUPER + V", bin .. "clipboard-menu", "Zwischenablage")
+run("SUPER + I", "systemsettings", "Einstellungen")
 run("SUPER + N", "swaync-client -t -sw", "Mitteilungen")
 run("SUPER + L", "loginctl lock-session", "Sperren")
 run("SUPER + CTRL + Q", rofi .. "powermenu.sh", "Powermenü")

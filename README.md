@@ -43,6 +43,7 @@ Alle Farben stehen in `hypr/.config/hypr/palette.toml`. Nach einer Änderung `th
 | Super + Alt + Pfeile | Fenster tauschen |
 | Super + 1 bis 0 | Arbeitsfläche (1 bis 5 links, 6 bis 10 rechts) |
 | Super + Umschalt + 1 bis 0 | Fenster dorthin verschieben |
+| Super + I | Einstellungen (Netzwerk: Klick auf LAN in der Leiste) |
 | Super + V / N / L | Zwischenablage / Mitteilungen / Sperren |
 | Super + Umschalt + S, Druck | Bildschirmfoto Bereich, Monitor |
 | Super + Strg + W | Anzahl der Figuren wechseln |
