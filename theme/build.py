@@ -19,6 +19,7 @@ TARGETS = {
     "kitty.conf": "kitty/.config/kitty/colors.conf",
     "rofi.rasi": "rofi/.config/rofi/asuna-dark.rasi",
     "kde.colors": "kde/.local/share/color-schemes/AsunaMai.colors",
+    "konsole.colorscheme": "kde/.local/share/konsole/AsunaMai.colorscheme",
     "sddm.conf": "sddm/theme.conf.user",
 }
 PLACEHOLDER = re.compile(r"\{\{(\w+)\.(\w+)(?:\|(hex|rgb))?\}\}")

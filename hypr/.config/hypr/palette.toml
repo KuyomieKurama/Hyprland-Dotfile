@@ -28,3 +28,14 @@ deep = "#453a7d"
 night = "#17132b"
 light = "#c9bdf0"
 blue = "#86a6e0"
+
+# Extra terminal colours for kitty and Konsole
+[term]
+red = "#e0606a"
+red_light = "#f0858c"
+green = "#8fb58a"
+green_light = "#aed0a6"
+yellow_light = "#f0c890"
+blue_light = "#a9c1ef"
+cyan = "#7fb8bd"
+cyan_light = "#a3d3d6"

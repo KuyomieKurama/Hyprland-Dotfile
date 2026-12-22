@@ -24,6 +24,8 @@ done
 
 stow --no-folding --target "$HOME" --restow "${modules[@]}"
 ./get-images.sh
-# Only Dolphin gets the colour scheme; other KDE apps keep their own.
+# Dolphin and Konsole get the colours; other KDE apps keep their own.
 kwriteconfig6 --file dolphinrc --group UiSettings --key ColorScheme AsunaMai
+kwriteconfig6 --file konsolerc --group UiSettings --key ColorScheme AsunaMai
+kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile AsunaMai.profile
 echo "Done. Choose \"Hyprland (uwsm-managed)\" on the login screen."

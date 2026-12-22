@@ -29,7 +29,7 @@ figures reset          # zurück zu figures.toml
 
 ## Farben
 
-Alle Farben stehen in `hypr/.config/hypr/palette.toml`. Nach einer Änderung `theme/build.py` ausführen. Das Skript schreibt die Farbdateien für Hyprland, hyprlock, waybar, swaync, kitty, rofi, Dolphin und SDDM.
+Alle Farben stehen in `hypr/.config/hypr/palette.toml`. Nach einer Änderung `theme/build.py` ausführen. Das Skript schreibt die Farbdateien für Hyprland, hyprlock, waybar, swaync, kitty, rofi, Dolphin, Konsole und SDDM.
 
 ## Tasten
 
