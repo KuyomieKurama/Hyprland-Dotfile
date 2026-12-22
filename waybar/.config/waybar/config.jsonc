@@ -36,8 +36,8 @@
     "clock": {
       "locale": "de_DE.UTF-8",
       "format": "{:L%a %d. %b  %H:%M}",
-      "tooltip-format": "Kalender öffnen",
-      "on-click": "~/.local/bin/calendar-popup \"$WAYBAR_OUTPUT_NAME\""
+      "on-click": "~/.local/bin/calendar-popup \"$WAYBAR_OUTPUT_NAME\"",
+      "tooltip": false
     },
     "wireplumber": {
       "format": "{icon} {volume}%",
@@ -174,8 +174,8 @@
     "clock": {
       "locale": "de_DE.UTF-8",
       "format": "{:L%a %d. %b  %H:%M}",
-      "tooltip-format": "Kalender öffnen",
-      "on-click": "~/.local/bin/calendar-popup \"$WAYBAR_OUTPUT_NAME\""
+      "on-click": "~/.local/bin/calendar-popup \"$WAYBAR_OUTPUT_NAME\"",
+      "tooltip": false
     },
     "wireplumber": {
       "format": "{icon} {volume}%",

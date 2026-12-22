@@ -56,7 +56,7 @@ window#waybar.mai { border-color: @mai-deep; }
 .asuna #taskbar button.active { border-bottom-color: @asuna-light; }
 .mai #taskbar button.active { border-bottom-color: @mai-accent; }
 
-#clock { padding: 0 12px; border-radius: 8px; }
+#clock { margin: 4px 0; padding: 0 12px; border-radius: 8px; }
 #clock:hover { background: @surface1; }
 
 #window { padding: 0 12px; color: @subtext1; }
