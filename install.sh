@@ -28,4 +28,10 @@ stow --no-folding --target "$HOME" --restow "${modules[@]}"
 kwriteconfig6 --file dolphinrc --group UiSettings --key ColorScheme AsunaMai
 kwriteconfig6 --file konsolerc --group UiSettings --key ColorScheme AsunaMai
 kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile AsunaMai.profile
+# HyprMod replaces its file on save, so point it at the repo and not at the link.
+hyprmod_data=$(python3 -c 'import hyprmod.data as d; print(d.bundled_data_dir())' 2>/dev/null || true)
+if [[ -n "$hyprmod_data" ]]; then
+    gsettings --schemadir "$hyprmod_data" set io.github.bluemancz.hyprmod \
+        config-path "$PWD/hypr/.config/hypr/hyprland-gui.lua"
+fi
 echo "Done. Choose \"Hyprland (uwsm-managed)\" on the login screen."

@@ -36,6 +36,10 @@ Alle Farben stehen in `hypr/.config/hypr/palette.toml`. Nach einer Änderung `th
 - Klick auf das Datum öffnet den Kalender, Escape oder ein Klick daneben schließt ihn.
 - Die Symbole links zeigen die offenen Programme des Monitors. Klick holt das Fenster nach vorn, Mittelklick schließt es.
 
+## Hyprland-Einstellungen mit Oberfläche
+
+`Super+Umschalt+I` öffnet [HyprMod](https://github.com/BlueManCZ/hyprmod) (AUR-Paket `hyprmod`, nicht in `packages.txt`). Es speichert nur in `hyprland-gui.lua`. Diese Datei wird zuletzt geladen, ihre Werte gehen also vor. Der linke Monitor steht dort schon drin, weil HyprMod HDR-Werte aus `hyprland.lua` sonst beim ersten Speichern verliert. Zum Zurücksetzen den Inhalt löschen und `hyprctl reload` ausführen.
+
 ## Schlüsselbund
 
 Hyprland nutzt denselben KWallet wie Plasma. Er wird beim Login über SDDM mit dem Anmeldepasswort entsperrt, solange beide Passwörter gleich sind. Die Dateien in `apps/` sagen Brave, Vesktop und Electron-Programmen, dass sie ihn verwenden sollen.
