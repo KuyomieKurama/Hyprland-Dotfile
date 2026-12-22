@@ -11,13 +11,19 @@ local rofi = os.getenv("HOME") .. "/.config/rofi/"
 
 ---- Monitors ----
 
-hl.monitor({ output = "DP-2", mode = "2560x1440@144", position = "0x0", scale = 1 })
+-- HDR; sdr_max_luminance sets how bright normal content is, in nits.
+hl.monitor({
+    output = "DP-2",
+    mode = "2560x1440@144",
+    position = "0x0",
+    scale = 1,
+    bitdepth = 10,
+    cm = "hdr",
+    sdr_max_luminance = 480,
+})
 hl.monitor({ output = "DP-1", mode = "2560x1440@144", position = "2560x0", scale = 1 })
 -- Anything else that gets plugged in.
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
-
--- HDR on DP-2: replace its line above with this one to try it.
--- hl.monitor({ output = "DP-2", mode = "2560x1440@144", position = "0x0", scale = 1, bitdepth = 10, cm = "hdr" })
 
 for i = 1, 10 do
     hl.workspace_rule({
