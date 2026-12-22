@@ -1,0 +1,127 @@
+/**
+ * Powermenü-Theme für rofi – „Asuna Dark“
+ * Wird von powermenu.sh geladen.
+ */
+
+@import "asuna-dark.rasi"
+
+/* ---------- Größen ----------
+ * bild.sh liest diese vier Werte und schneidet die Bilder exakt auf das
+ * Panel zu (Höhe = fenster-hoehe - 2 × rahmen) – nichts steht über.
+ * Nur Werte in px verwenden. */
+* {
+    fenster-breite:     500px;
+    fenster-hoehe:      360px;
+    rahmen:             2px;
+    bild-breite:        160px;
+}
+
+* {
+    font:               "FiraCode Nerd Font 12";
+    background-color:   transparent;
+    text-color:         @text;
+    margin:             0;
+    padding:            0;
+    spacing:            0;
+}
+
+window {
+    location:           center;
+    anchor:             center;
+    width:              @fenster-breite;
+    height:             @fenster-hoehe;
+    border:             @rahmen;
+    border-color:       @accent-dim;
+    border-radius:      16px;
+    background-color:   @base;
+}
+
+mainbox {
+    orientation:        horizontal;
+    children:           [ "imagebox", "listbox" ];
+}
+
+imagebox {
+    expand:             false;
+    width:              @bild-breite;
+    border:             0px 2px 0px 0px;
+    border-color:       @accent-dim;
+    border-radius:      14px 0px 0px 14px;
+    background-color:   @crust;
+    /* Bild aus images/, von bild.sh exakt auf Panelgröße zugeschnitten */
+    background-image:   url("~/.cache/rofi-bilder/powermenu.jpg", both);
+}
+
+listbox {
+    orientation:        vertical;
+    padding:            20px;
+    spacing:            14px;
+    children:           [ "inputbar", "message", "listview" ];
+}
+
+inputbar {
+    spacing:            10px;
+    children:           [ "textbox-icon", "prompt" ];
+}
+
+textbox-icon {
+    expand:             false;
+    content:            "󰓥";
+    font:               "FiraCode Nerd Font 14";
+    text-color:         @accent;
+    vertical-align:     0.5;
+}
+
+prompt {
+    font:               "FiraCode Nerd Font SemiBold 11";
+    text-color:         @amber;
+    vertical-align:     0.5;
+}
+
+message {
+    background-color:   @surface0;
+    border:             0px 0px 0px 3px;
+    border-color:       @accent;
+    border-radius:      10px;
+    padding:            8px 12px;
+}
+
+textbox {
+    text-color:         @subtext1;
+    font:               "FiraCode Nerd Font 10";
+    vertical-align:     0.5;
+}
+
+listview {
+    lines:              5;
+    columns:            1;
+    fixed-height:       true;
+    dynamic:            false;
+    cycle:              true;
+    scrollbar:          false;
+    spacing:            4px;
+    border:             0px;
+}
+
+element {
+    padding:            10px 14px;
+    border:             0px 0px 0px 3px;
+    border-color:       transparent;
+    border-radius:      10px;
+    cursor:             pointer;
+}
+
+element normal.normal,
+element alternate.normal { background-color: transparent; text-color: @text; }
+
+element selected.normal {
+    border-color:       @amber;
+    background-image:   linear-gradient(to right, #7a1422, #3b0e17, #1b1418);
+    text-color:         @pearl;
+}
+
+element-text {
+    text-color:         inherit;
+    vertical-align:     0.5;
+    cursor:             inherit;
+}

@@ -1,0 +1,51 @@
+/**
+ * rofi Haupt-Config – Asuna Dark
+ * Aufruf z. B.:  rofi -show drun
+ * (lädt automatisch ~/.config/rofi/config.rasi)
+ *
+ * Hinweis KDE Plasma (Wayland): der Modus "window" braucht das
+ * wlr-foreign-toplevel-Protokoll, das KWin nicht anbietet – daher
+ * hier durch den Dateibrowser ersetzt.
+ */
+
+configuration {
+    /* Verfügbare Modi + Reihenfolge der Tabs */
+    modes:                  "drun,run,filebrowser";
+
+    /* Icons */
+    show-icons:             true;
+    icon-theme:             "Papirus-Dark";
+
+    /* App-Name + dezente Kategorie (z. B. "Firefox · Webbrowser") */
+    drun-display-format:    "{name} [<span weight='light' size='small' alpha='55%'>· {generic}</span>]";
+    /* auch nach Kategorie / Schlagwort / Befehl finden */
+    drun-match-fields:      "name,generic,exec,categories,keywords";
+
+    /* Tab-Beschriftungen (Nerd-Font Icons vorangestellt) */
+    display-drun:           "󰀻  Apps";
+    display-run:            "󰆍  Run";
+    display-filebrowser:    "󰉋  Dateien";
+
+    /* Terminal für "Run" mit Shift+Enter */
+    terminal:               "kitty";
+
+    /* Suche */
+    matching:               "fuzzy";
+    sort:                   true;
+    sorting-method:         "fzf";
+    case-sensitive:         false;
+
+    /* Verhalten */
+    cycle:                  true;
+    hover-select:           true;
+    me-select-entry:        "";
+    me-accept-entry:        "MousePrimary";
+    kb-cancel:              "Escape,MouseSecondary";
+
+    filebrowser {
+        directories-first:  true;
+        sorting-method:     "name";
+    }
+}
+
+@import "launcher.rasi"

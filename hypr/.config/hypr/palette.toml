@@ -1,0 +1,30 @@
+# Single source for all colours. Run theme/build.py after a change.
+
+[base]
+crust = "#080607"
+mantle = "#0c090b"
+base = "#120d10"
+surface0 = "#1b1418"
+surface1 = "#261b20"
+surface2 = "#36262c"
+overlay0 = "#6e5c62"
+subtext0 = "#9f8d91"
+subtext1 = "#c2b3b4"
+text = "#ece3dc"
+urgent = "#e04b4b"
+
+# Asuna: Knights of the Blood Oath
+[asuna]
+accent = "#b3202e"
+deep = "#7a1422"
+night = "#2e0a11"
+light = "#e0a45e"
+gold = "#c9a45c"
+
+# Mai: night city and stage light
+[mai]
+accent = "#8f7fd6"
+deep = "#453a7d"
+night = "#17132b"
+light = "#c9bdf0"
+blue = "#86a6e0"

@@ -1,0 +1,248 @@
+/**
+ * Launcher-Theme für rofi – „Asuna Dark“
+ * Sword Art Online · Knights of the Blood Oath · dunkel
+ *
+ * Aufbau:  [ Bild ] | [ Suche · Tabs · Liste ]
+ *
+ * Eigene Bilder: einfach in images/ legen, Auswahl + Zuschnitt in bilder.conf.
+ * launcher.sh (bzw. bild.sh) setzt vor jedem Start ~/.cache/rofi-bilder/launcher.jpg.
+ * Die Beschriftung (titel/untertitel) kommt ebenfalls aus bilder.conf – die
+ * Texte unten bei textbox-title/-subtitle gelten nur beim Start ohne launcher.sh.
+ */
+
+@import "asuna-dark.rasi"
+
+/* ---------- Größen ----------
+ * bild.sh liest diese vier Werte und schneidet die Bilder exakt auf das
+ * Panel zu (Höhe = fenster-hoehe - 2 × rahmen) – nichts steht über.
+ * Nach einer Änderung einfach neu öffnen, die Bilder passen sich an.
+ * Nur Werte in px verwenden. */
+* {
+    fenster-breite:     900px;
+    fenster-hoehe:      580px;
+    rahmen:             2px;
+    bild-breite:        320px;
+}
+
+* {
+    font:               "FiraCode Nerd Font 12";
+    background-color:   transparent;
+    text-color:         @text;
+    margin:             0;
+    padding:            0;
+    spacing:            0;
+}
+
+/* ---------- Fenster ---------- */
+window {
+    location:           center;
+    anchor:             center;
+    width:              @fenster-breite;
+    height:             @fenster-hoehe;
+    border:             @rahmen;
+    border-color:       @accent-dim;
+    border-radius:      16px;
+    background-color:   @base;
+    cursor:             "default";
+}
+
+mainbox {
+    orientation:        horizontal;
+    children:           [ "imagebox", "listbox" ];
+}
+
+/* ---------- Asuna-Bildpanel ---------- */
+imagebox {
+    expand:             false;
+    width:              @bild-breite;
+    orientation:        vertical;
+    border:             0px 2px 0px 0px;
+    border-color:       @accent-dim;
+    border-radius:      14px 0px 0px 14px;
+    background-color:   @crust;
+    /* von bild.sh exakt auf Panelgröße zugeschnitten, füllt das Panel ganz */
+    background-image:   url("~/.cache/rofi-bilder/launcher.jpg", both);
+    children:           [ "imagebox-spacer", "sao-caption" ];
+}
+
+imagebox-spacer {
+    expand:             true;
+}
+
+sao-caption {
+    expand:             false;
+    orientation:        vertical;
+    padding:            48px 20px 20px 20px;
+    spacing:            4px;
+    border-radius:      0px 0px 0px 14px;
+    /* Verlauf nach unten, damit der Text auf dem Bild lesbar bleibt */
+    background-image:   linear-gradient(to bottom, #120d1000, #120d10e6, #120d10fa);
+    children:           [ "textbox-title", "textbox-subtitle" ];
+}
+
+textbox-title {
+    expand:             false;
+    content:            "閃光のアスナ";
+    font:               "Noto Sans CJK JP Bold 18";
+    text-color:         @pearl;
+}
+
+textbox-subtitle {
+    expand:             false;
+    content:            "KNIGHTS OF THE BLOOD OATH";
+    font:               "FiraCode Nerd Font SemiBold 8";
+    text-color:         @amber;
+}
+
+/* ---------- Rechte Seite ---------- */
+listbox {
+    orientation:        vertical;
+    padding:            24px;
+    spacing:            16px;
+    children:           [ "inputbar", "mode-switcher", "message", "listview" ];
+}
+
+/* ---------- Suchleiste ---------- */
+inputbar {
+    background-color:   @surface0;
+    border:             1px;
+    border-color:       @surface2;
+    border-radius:      12px;
+    padding:            12px 16px;
+    spacing:            12px;
+    children:           [ "textbox-prompt-icon", "entry", "num-filtered-rows", "textbox-num-sep", "num-rows" ];
+}
+
+textbox-prompt-icon {
+    expand:             false;
+    /* Nerd-Font Schwert (Lambent Light) */
+    content:            "󰓥";
+    font:               "FiraCode Nerd Font 15";
+    text-color:         @accent;
+    vertical-align:     0.5;
+}
+
+entry {
+    expand:             true;
+    text-color:         @text;
+    placeholder:        "Link Start …";
+    placeholder-color:  @overlay0;
+    cursor:             text;
+    vertical-align:     0.5;
+}
+
+num-filtered-rows,
+textbox-num-sep,
+num-rows {
+    expand:             false;
+    text-color:         @overlay0;
+    font:               "FiraCode Nerd Font 10";
+    vertical-align:     0.5;
+}
+
+textbox-num-sep {
+    content:            "/";
+}
+
+/* ---------- Modus-Tabs ---------- */
+mode-switcher {
+    spacing:            10px;
+}
+
+button {
+    padding:            8px 0px;
+    border:             0px 0px 2px 0px;
+    border-color:       @surface1;
+    border-radius:      10px;
+    background-color:   @surface0;
+    text-color:         @subtext0;
+    cursor:             pointer;
+}
+
+button selected {
+    border-color:       @amber;
+    background-color:   @accent-dim;
+    text-color:         @pearl;
+}
+
+/* ---------- Trefferliste ---------- */
+listview {
+    columns:            1;
+    lines:              8;
+    fixed-height:       true;
+    dynamic:            false;
+    cycle:              true;
+    scrollbar:          true;
+    spacing:            4px;
+    border:             0px;
+    padding:            0px;
+}
+
+scrollbar {
+    handle-width:       4px;
+    handle-color:       @accent-dim;
+    border-radius:      10px;
+    background-color:   @surface0;
+}
+
+element {
+    padding:            8px 12px;
+    spacing:            14px;
+    border:             0px 0px 0px 3px;
+    border-color:       transparent;
+    border-radius:      10px;
+    cursor:             pointer;
+}
+
+element normal.normal,
+element alternate.normal { background-color: transparent; text-color: @text; }
+element normal.active,
+element alternate.active { background-color: transparent; text-color: @active; }
+element normal.urgent,
+element alternate.urgent { background-color: transparent; text-color: @urgent; }
+
+element selected.normal {
+    border-color:       @amber;
+    background-image:   linear-gradient(to right, #7a1422, #3b0e17, #1b1418);
+    text-color:         @pearl;
+}
+element selected.active {
+    border-color:       @gold;
+    background-color:   @surface2;
+    text-color:         @gold;
+}
+element selected.urgent {
+    border-color:       @pearl;
+    background-color:   @urgent;
+    text-color:         @pearl;
+}
+
+element-icon {
+    size:               30px;
+    vertical-align:     0.5;
+    cursor:             inherit;
+}
+
+element-text {
+    text-color:         inherit;
+    vertical-align:     0.5;
+    cursor:             inherit;
+    /* Hervorhebung der Suchtreffer (Bernstein = Asunas Augen).
+       Literal statt Variable – dieser rofi-Build akzeptiert hier keine
+       Variable zusammen mit "bold". Bei Palettenwechsel mit anpassen. */
+    highlight:          bold #e0a45e;
+}
+
+/* ---------- Statusmeldung ---------- */
+message {
+    background-color:   @surface0;
+    border:             0px 0px 0px 3px;
+    border-color:       @accent;
+    border-radius:      10px;
+    padding:            10px 14px;
+}
+
+textbox {
+    text-color:         @subtext1;
+    vertical-align:     0.5;
+}

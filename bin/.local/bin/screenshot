@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Take a screenshot, save it and copy it to the clipboard.
+# Usage: screenshot area|monitor
+set -euo pipefail
+
+dir="$(xdg-user-dir PICTURES)/Bildschirmfotos"
+file="$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
+mkdir -p "$dir"
+
+case "${1:-area}" in
+    area)
+        region=$(slurp) || exit 0
+        grim -g "$region" "$file" ;;
+    monitor)
+        output=$(hyprctl -j monitors | python3 -c \
+            'import json, sys; print(next(m["name"] for m in json.load(sys.stdin) if m["focused"]))')
+        grim -o "$output" "$file" ;;
+    *)
+        echo "Usage: ${0##*/} area|monitor" >&2
+        exit 2 ;;
+esac
+
+wl-copy < "$file"
+notify-send -i "$file" "Bildschirmfoto" "Gespeichert und kopiert: ${file##*/}"

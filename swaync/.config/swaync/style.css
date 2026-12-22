@@ -1,0 +1,10 @@
+@import url("colors.css");
+
+* { font-family: "FiraCode Nerd Font", "Noto Sans CJK JP"; }
+
+.control-center { border: 2px solid var(--noti-border-color); }
+
+/* Crimson for normal messages, violet for quiet ones. */
+.notification { border-left: 3px solid var(--asuna); }
+.notification.low { border-left-color: var(--mai); }
+.notification.critical { border: 2px solid var(--asuna); }
