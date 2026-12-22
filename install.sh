@@ -4,7 +4,7 @@
 set -euo pipefail
 
 cd "$(dirname "$0")"
-modules=(bin hypr kde kitty rofi swaync waybar)
+modules=(apps bin hypr kde kitty rofi swaync waybar)
 
 if [[ "${1:-}" == --packages ]]; then
     sudo pacman -S --needed - < packages.txt

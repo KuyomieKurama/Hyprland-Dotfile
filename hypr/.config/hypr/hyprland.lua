@@ -46,6 +46,8 @@ hl.env("XDG_MENU_PREFIX", "plasma-")
 ---- Autostart ----
 
 hl.on("hyprland.start", function()
+    -- Unlock KWallet with the login password. Plasma does this itself, Hyprland does not.
+    hl.exec_cmd("/usr/lib/pam_kwallet_init")
     hl.exec_cmd("awww-daemon")
     hl.exec_cmd("sh -c 'until awww query >/dev/null 2>&1; do sleep 0.1; done; " .. bin .. "figures apply'")
     hl.exec_cmd("waybar")

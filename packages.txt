@@ -8,6 +8,8 @@ hyprland
 hyprlock
 hyprpolkitagent
 kitty
+kwallet
+kwallet-pam
 libnotify
 libvips
 network-manager-applet

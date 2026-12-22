@@ -13,7 +13,7 @@ cd ~/dotfile
 
 Danach im Login-Bildschirm „Hyprland (uwsm-managed)“ wählen. Vorhandene Configs landen in `~/.local/state/hyprland-dotfile/`.
 
-Rückgängig: `stow -D --no-folding -t ~ bin hypr kde kitty rofi swaync waybar`, dann die Sicherung zurückkopieren.
+Rückgängig: `stow -D --no-folding -t ~ apps bin hypr kde kitty rofi swaync waybar`, dann die Sicherung zurückkopieren.
 
 ## Bilder
 
@@ -35,6 +35,10 @@ Alle Farben stehen in `hypr/.config/hypr/palette.toml`. Nach einer Änderung `th
 
 - Klick auf das Datum öffnet den Kalender, Escape oder ein Klick daneben schließt ihn.
 - Die Symbole links zeigen die offenen Programme des Monitors. Klick holt das Fenster nach vorn, Mittelklick schließt es.
+
+## Schlüsselbund
+
+Hyprland nutzt denselben KWallet wie Plasma. Er wird beim Login über SDDM mit dem Anmeldepasswort entsperrt, solange beide Passwörter gleich sind. Die Dateien in `apps/` sagen Brave, Vesktop und Electron-Programmen, dass sie ihn verwenden sollen.
 
 ## Tasten
 
